@@ -12,7 +12,7 @@ export const setGlobalStore = (store: any) => {
 
 // 创建axios实例
 const service = axios.create({
-    baseURL: import.meta.env.DEV ? '/qingniao' : 'https://test-udc.100tal.com',
+    baseURL: import.meta.env.DEV ? 'http://localhost:3001/qingniao' : 'https://test-udc.100tal.com',
     headers: {
         'Content-Type': 'application/x-www-form-urlencoded;charset=utf-8',
     },

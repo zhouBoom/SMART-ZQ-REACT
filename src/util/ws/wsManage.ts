@@ -40,7 +40,7 @@ export class WsManage {
         return;
     }
     console.log('初始化websocket连接', tempWsUrl);
-    const wsChannel = new WsChannel(tempWsUrl? tempWsUrl : ((isSandBox ? 'wss://test-udc.100tal.com/zhuque/websocket/ws' : `wss://udc.100tal.com/zhuque/websocket/ws`) + "?corp_id=" + wsConfig.loginInfo['WX-CORPID']) , wsConfig.loginInfo, {
+    const wsChannel = new WsChannel(tempWsUrl? tempWsUrl : `ws://localhost:3001/zhuque/websocket/ws?corp_id=${wsConfig.loginInfo['WX-CORPID']}`, wsConfig.loginInfo, {
         onError: wsConfig.onError,
         onReady: wsConfig.onSuccess
     });

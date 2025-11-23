@@ -1,0 +1,34 @@
+[
+  {
+    "staff_workcode": "224596",
+    "user_id": 1001,
+    "id": 1,
+    "wx_userid": "user_1001",
+    "wx_ext_userid": "ext_1001",
+    "wx_user_name": "张三",
+    "chat_name": "张三的会话",
+    "wx_ext_name": "企业微信用户",
+    "is_read": "1",
+    "status": "active",
+    "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=user1",
+    "last_msg": "您好，请问有什么可以帮助您的？",
+    "last_time": "2025-11-23T10:07:17.230Z",
+    "wx_corp_id": "wx_corp_id_123456"
+  },
+  {
+    "staff_workcode": "224596",
+    "user_id": 1002,
+    "id": 2,
+    "wx_userid": "user_1002",
+    "wx_ext_userid": "ext_1002",
+    "wx_user_name": "李四",
+    "chat_name": "李四的会话",
+    "wx_ext_name": "企业微信用户",
+    "is_read": "1",
+    "status": "active",
+    "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=user2",
+    "last_msg": "感谢您的咨询",
+    "last_time": "2025-11-23T09:07:17.231Z",
+    "wx_corp_id": "wx_corp_id_123456"
+  }
+]

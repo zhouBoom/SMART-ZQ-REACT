@@ -1,0 +1,46 @@
+[
+  {
+    "id": "msg_1",
+    "msgid": 1001,
+    "conv_id": 1,
+    "sender": "user_1001",
+    "receiver": "224596",
+    "content": "你好，我想咨询一下产品信息",
+    "type": "TEXT",
+    "timestamp": 1763885237231,
+    "isSelf": false
+  },
+  {
+    "id": "msg_2",
+    "msgid": 1002,
+    "conv_id": 1,
+    "sender": "224596",
+    "receiver": "user_1001",
+    "content": "您好，请问有什么可以帮助您的？",
+    "type": "TEXT",
+    "timestamp": 1763885337231,
+    "isSelf": true
+  },
+  {
+    "id": "msg_3",
+    "msgid": 1003,
+    "conv_id": 2,
+    "sender": "user_1002",
+    "receiver": "224596",
+    "content": "请问退款流程是怎样的？",
+    "type": "TEXT",
+    "timestamp": 1763888737231,
+    "isSelf": false
+  },
+  {
+    "id": "msg_4",
+    "msgid": 1004,
+    "conv_id": 2,
+    "sender": "224596",
+    "receiver": "user_1002",
+    "content": "感谢您的咨询",
+    "type": "TEXT",
+    "timestamp": 1763888837231,
+    "isSelf": true
+  }
+]

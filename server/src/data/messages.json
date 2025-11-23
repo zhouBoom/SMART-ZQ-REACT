@@ -1,0 +1,69 @@
+{
+  "messages": [
+    {
+      "id": "msg_001",
+      "msgid": 1001,
+      "conversation_id": 1,
+      "content": "你好，请问有什么可以帮助您的？",
+      "sender": "customer_001",
+      "receiver": "admin_user",
+      "timestamp": 1705318200000,
+      "type": "TEXT",
+      "isSelf": false,
+      "status": "sent",
+      "avatar": "https://wpimg.wallstcn.com/f778738c-e4f8-4870-b634-56703b4acafe.gif"
+    },
+    {
+      "id": "msg_002",
+      "msgid": 1002,
+      "conversation_id": 1,
+      "content": "我想了解一下产品的价格",
+      "sender": "admin_user",
+      "receiver": "customer_001",
+      "timestamp": 1705318260000,
+      "type": "TEXT",
+      "isSelf": true,
+      "status": "sent",
+      "avatar": "https://wpimg.wallstcn.com/f778738c-e4f8-4870-b634-56703b4acafe.gif"
+    },
+    {
+      "id": "msg_003",
+      "msgid": 1003,
+      "conversation_id": 2,
+      "content": "系统出现问题，需要技术支持",
+      "sender": "customer_002",
+      "receiver": "admin_user",
+      "timestamp": 1705322700000,
+      "type": "TEXT",
+      "isSelf": false,
+      "status": "sent",
+      "avatar": "https://wpimg.wallstcn.com/f778738c-e4f8-4870-b634-56703b4acafe.gif"
+    },
+    {
+      "id": "b2ebdde9-23fe-497a-83af-9936617272c4",
+      "msgid": 1004,
+      "conversation_id": 1,
+      "content": "测试消息",
+      "sender": "admin_user",
+      "receiver": "customer_001",
+      "timestamp": 1763898216085,
+      "type": "TEXT",
+      "isSelf": true,
+      "status": "sending",
+      "avatar": "https://wpimg.wallstcn.com/f778738c-e4f8-4870-b634-56703b4acafe.gif"
+    },
+    {
+      "id": "646805e9-dbf3-4452-b8ef-63322f15b848",
+      "msgid": 1005,
+      "conversation_id": 1,
+      "content": "已收到您的消息，我们会尽快回复。",
+      "sender": "customer_001",
+      "receiver": "admin_user",
+      "timestamp": 1763898219113,
+      "type": "TEXT",
+      "isSelf": false,
+      "status": "sent",
+      "avatar": "https://wpimg.wallstcn.com/f778738c-e4f8-4870-b634-56703b4acafe.gif"
+    }
+  ]
+}

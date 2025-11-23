@@ -1,0 +1,13 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "staff_workcode": "ADMIN001",
+      "user_id": 1001,
+      "wx_userid": "admin_user",
+      "wx_user_name": "管理员",
+      "avatar": "https://wpimg.wallstcn.com/f778738c-e4f8-4870-b634-56703b4acafe.gif",
+      "token": "fixed_token_123456789"
+    }
+  ]
+}

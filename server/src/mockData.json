@@ -1,0 +1,54 @@
+{
+  "conversations": [
+    {
+      "staff_workcode": "SW001",
+      "user_id": 1,
+      "id": 1,
+      "wx_userid": "wx123",
+      "wx_ext_userid": "wxext123",
+      "wx_user_name": "张三",
+      "chat_name": "张三",
+      "wx_ext_name": "张三",
+      "is_read": "true",
+      "status": "active",
+      "avatar": "https://picsum.photos/200",
+      "last_msg": "你好，有什么可以帮到您？",
+      "last_time": "2024-05-20 10:00:00"
+    },
+    {
+      "staff_workcode": "SW002",
+      "user_id": 2,
+      "id": 2,
+      "wx_userid": "wx456",
+      "wx_ext_userid": "wxext456",
+      "wx_user_name": "李四",
+      "chat_name": "李四",
+      "wx_ext_name": "李四",
+      "is_read": "true",
+      "status": "active",
+      "avatar": "https://picsum.photos/200",
+      "last_msg": "我想咨询一下产品问题",
+      "last_time": "2024-05-20 14:30:00"
+    }
+  ],
+  "messages": [
+    {
+      "conv_id": 1,
+      "id": 1,
+      "sender_id": 1,
+      "content": "你好，有什么可以帮到您？",
+      "created_at": "2024-05-20 10:00:00",
+      "type": "text",
+      "is_read": true
+    },
+    {
+      "conv_id": 2,
+      "id": 2,
+      "sender_id": 2,
+      "content": "我想咨询一下产品问题",
+      "created_at": "2024-05-20 14:30:00",
+      "type": "text",
+      "is_read": false
+    }
+  ]
+}

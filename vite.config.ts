@@ -36,7 +36,7 @@ export default defineConfig({
         secure: false,
       },
       '/zhuque/api': {
-        target: 'https://test-udc.100tal.com/',
+        target: 'http://localhost:3002/',
         changeOrigin: true,
         secure: false,
       },

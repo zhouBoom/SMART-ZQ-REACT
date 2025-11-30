@@ -1,5 +1,4 @@
 import MainLayout from "./layouts/MainLayout";
-// import { getLoginStatusApi, getAuthApi } from "@/api/getAuthApi";
 import { useEffect, useRef } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchUserInfo } from "@/store/modules/userSlice";
@@ -8,18 +7,19 @@ import { fetchConversationList } from "@/store/modules/conversationSlice";
 import { initWebSocket } from "@/util/ws/index";
 
 function App() {
-  const setCookie = () => {
-    document.cookie = 'udc_sdk_uid=224596; path=/'
-    document.cookie = 'udc_token_int=nIg_blVtNEtHVC1MaVdUbTNCdUhrcUI3OGMweXZjQnBLRHkweTIyLWxTaFIzSW9lV1BQdk44ZVBGbmJyMExaakJ0Qlk1RXU1LTdJTXBYWWFVMms4QmFHa19MeFkxYW1PS2k0RGVnYVBuNmdJekItT3QwOWVacWJKeEVnaDFuYjJNd0t4eExVUXhSUHRjQVZUdnB5NnBfcHVWYkl4VlFseFlxbi1ncmlFeGV6cGNtY3U1c3Vkd1lieWZvX0d6VEVQbVRwbmV1dWtkdFB2ck1hOXNReUFIUE9maWNEUTJGT0MwVEYta3gzTk51QUtlRWRfUnZaSVAyRk9fUlpEVE00S2tLeDdUbHJ1d0VaRHhiVVlNRDhicjA5bDdCeWkwQkQzTFpyYmJ1TzVELWFiVVowcmIzYkV1V1dQMUZONE52c201dVFLZ1FxT2w0eVdnVzh1MGZISFF2Qkx1M1dtaWRRUWN6LUZRazVRRV9ZMEJSUUphS01TU2Rka2RvRGlFeEdHNUhHMGdYS1hSeXY2WGNzMzJIeHdGN1pXcEE2bTBfRFd3SFIwMDFjVEMyQnZBTQK';
-  }
-  if (location.host.includes("localhost")) {
-    setCookie();
-  }
   const dispatch = useDispatch();
   const initializedRef = useRef(false); // 用于防止重复初始化
   
+  // 检查用户是否已登录
+  const isLoggedIn = () => {
+    return !!localStorage.getItem('token');
+  };
+  
+  // 只在用户已登录时获取用户信息
   useEffect(() => {
-    dispatch(fetchUserInfo() as any);
+    if (isLoggedIn()) {
+      dispatch(fetchUserInfo() as any);
+    }
   }, []);
   
   const { data: userData, status: userStatus} = useSelector((state: RootState) => state.user);
@@ -36,6 +36,7 @@ function App() {
       console.log('userStatus 更新:', userStatus);
     }
   }, [userStatus]);
+  
   // 初始化获取会话列表
   const initConvList = () => {
     console.log('开始获取会话列表...');
@@ -44,10 +45,11 @@ function App() {
       page_size: 2000
     }) as any);
   }
+  
   // 监听data和status变化，只初始化一次
   useEffect(() => {
-    // 只有当状态为success且有数据时才执行初始化，并且只初始化一次
-    if (userStatus === 'success' && userData?.corp_list?.length && userData.corp_list.length > 0 && !initializedRef.current) {
+    // 只有当用户已登录且状态为success且有数据时才执行初始化，并且只初始化一次
+    if (isLoggedIn() && userStatus === 'success' && userData?.corp_list?.length && userData.corp_list.length > 0 && !initializedRef.current) {
       initializedRef.current = true; // 标记已初始化
       console.log('开始初始化socket连接和会话列表...');
       

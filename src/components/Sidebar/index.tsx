@@ -7,21 +7,22 @@ const Sidebar = () => {
   const navigate = useNavigate();
   const location = useLocation();
 
+  const menuItems = routes
+    .filter(route => !route.hideInMenu)
+    .map(route => ({
+      key: route.path,
+      icon: route.icon,
+      label: route.name
+    }));
+
   return (
     <Menu
       mode="inline"
       selectedKeys={[location.pathname]}
       onClick={({ key }) => navigate(key)}
       style={{ height: "100%" }}
-    >
-      {routes
-        .filter(route => !route.hideInMenu)
-        .map(route => (
-          <Menu.Item key={route.path} icon={route.icon}>
-            {route.name}
-          </Menu.Item>
-        ))}
-    </Menu>
+      items={menuItems}
+    />
   );
 };
 

@@ -1,0 +1,72 @@
+{
+  "list": [
+    {
+      "wx_userid": "user_test_001",
+      "wx_corp_id": "corp_001",
+      "nickname": "测试用户",
+      "avatar": "https://example.com/avatar.jpg",
+      "staff_workcode": "admin001",
+      "status": "active",
+      "is_read": "0",
+      "unread_count": 0,
+      "last_time": "2025/11/29 23:48:56",
+      "id": 4,
+      "created_at": "2025-11-29T15:48:56.591Z"
+    },
+    {
+      "staff_workcode": "admin001",
+      "user_id": 1001,
+      "id": 1,
+      "wx_userid": "user_001",
+      "wx_ext_userid": "external_user_001",
+      "wx_user_name": "张三",
+      "chat_name": "张三的会话",
+      "wx_ext_name": "外部用户张三",
+      "is_read": "1",
+      "status": "active",
+      "avatar": "https://wpimg.wallstcn.com/f778738c-e4f8-4870-b634-56703b4acafe.gif",
+      "last_msg": "您好，我已经收到您的消息，正在为您处理...",
+      "last_time": "2025/11/29 23:49:00",
+      "unread_count": 3,
+      "created_at": "2024-01-15 10:00:00"
+    },
+    {
+      "staff_workcode": "admin001",
+      "user_id": 1002,
+      "id": 2,
+      "wx_userid": "user_002",
+      "wx_ext_userid": "external_user_002",
+      "wx_user_name": "李四",
+      "chat_name": "李四的会话",
+      "wx_ext_name": "外部用户李四",
+      "is_read": "0",
+      "status": "active",
+      "avatar": "https://wpimg.wallstcn.com/f778738c-e4f8-4870-b634-56703b4acafe.gif",
+      "last_msg": "这个产品还有其他颜色吗？",
+      "last_time": "2024-01-15 09:15:00",
+      "unread_count": 0,
+      "created_at": "2024-01-15 09:00:00"
+    },
+    {
+      "staff_workcode": "admin001",
+      "user_id": 1003,
+      "id": 3,
+      "wx_userid": "user_003",
+      "wx_ext_userid": "external_user_003",
+      "wx_user_name": "王五",
+      "chat_name": "王五的会话",
+      "wx_ext_name": "外部用户王五",
+      "is_read": "1",
+      "status": "active",
+      "avatar": "https://wpimg.wallstcn.com/f778738c-e4f8-4870-b634-56703b4acafe.gif",
+      "last_msg": "好的，谢谢您的帮助！",
+      "last_time": "2024-01-14 16:45:00",
+      "unread_count": 1,
+      "created_at": "2024-01-14 16:00:00"
+    }
+  ],
+  "page": 1,
+  "pageSize": 20,
+  "total_page": 1,
+  "total_rows": 4
+}

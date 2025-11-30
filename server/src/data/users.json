@@ -1,0 +1,11 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "workcode": "admin001",
+      "name": "管理员",
+      "avatar": "https://wpimg.wallstcn.com/f778738c-e4f8-4870-b634-56703b4acafe.gif",
+      "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ3b3JrY29kZSI6ImFkbWluMDAxIiwiZXhwIjoxNzM1NjgwMDAwfQ.mock_token"
+    }
+  ]
+}

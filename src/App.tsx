@@ -58,7 +58,7 @@ function App() {
           (url) => location.href.includes(url)
         ),
         // Pass local WebSocket URL with corp_id when running on localhost
-        location.host.includes('localhost') ? `ws://localhost:3002/zhuque/websocket/ws?corp_id=${userData.corp_list[0].wx_corp_id}` : undefined
+        location.host.includes('localhost') ? `ws://localhost:3000/zhuque/websocket/ws?corp_id=${userData.corp_list[0].wx_corp_id}` : undefined
       ).then((result: any) => {
         console.log('websocket 连接成功', result);
       }).catch((error: any) => {

@@ -1,10 +1,12 @@
 import { useState, useRef, useEffect } from 'react';
 import { useSelector } from 'react-redux';
 import type { RootState } from '@/store';
-import { addNewMsgListener } from '@/util/ws/index';
+import { addNewMsgListener, removeNewMsgListener } from '@/util/ws/index';
 import { clickToSendMsg } from './send';
 import type { Message } from '@/types/message';
 import { uuid } from '@/util/ws/index';
+import { getConversationDetail } from '@/api/conversationApi';
+import type { TypeMsg } from '@/util/ws/interface/index';
 
 export const useMessage = () => {
   const [inputText, setInputText] = useState('');
@@ -64,11 +66,11 @@ export const useMessage = () => {
       tmp_id: uuid(),
       msgid: undefined,
       id: Date.now().toString(),
-      content: inputText,
+      content: { text: { content: inputText } },
       sender: '用户',
       receiver: '客服',
       timestamp: Date.now(),
-      type: 'TEXT',
+      type: 'text',
       isSelf: true,
       status: 'sending',
       avatar: '',
@@ -104,44 +106,65 @@ export const useMessage = () => {
 
     // 清理之前的监听器
     if (currentNewMsgListenerId.current) {
-      // 这里可以添加清理监听器的逻辑
+      removeNewMsgListener(currentNewMsgListenerId.current);
     }
 
-    currentNewMsgListenerId.current = addNewMsgListener(convId, (res) => {
-      if (res.send_type == 1) {
-        // 发送成功消息回执，不处理
-        console.log('==发送成功消息回执==', res);
-        setMsgList(prev => prev.map(msg => {
-          console.log('msg.msgid', msg, 'res.msgid', res.msgid);
-          if (msg.msgid === res.msgid) {
-            return { ...msg, status: 'sent' as const };
-          }
-          return msg;
-        }));
-        return;
+    currentNewMsgListenerId.current = addNewMsgListener(convId, (res: any) => {
+      console.log('==收到新消息==', res);
+      if (res?.messages && Array.isArray(res.messages)) {
+        res.messages.forEach((resMsg: any) => {
+          console.log('==消息内容==', resMsg);
+          // 处理接收到的消息
+          const receivedMessage: Message = {
+            msgid: resMsg.id,
+            id: resMsg.id.toString(),
+            content: resMsg.content,
+            sender: resMsg.sender_info.name,
+            receiver: '用户',
+            timestamp: new Date(resMsg.timestamp).getTime() || Date.now(),
+            type: 'text',
+            isSelf: resMsg.sender_id === 1,
+            status: 'sent',
+            avatar: resMsg.sender_info.avatar || '',
+          };
+          setMsgList(prev => [...prev, receivedMessage]);
+        });
       }
-      console.log('==收到的消息==', res);
-      // 处理接收到的消息
-      const receivedMessage: Message = {
-        msgid: res.msgid,
-        id: Date.now().toString(),
-        content: res.content?.type == "TEXT" ? res.content.text?.content || '' : '收到新消息',
-        sender: res.sender_info?.name || '客服',
-        receiver: '用户',
-        timestamp: Date.now(),
-        type: 'TEXT',
-        isSelf: false,
-        status: 'sent',
-        avatar: '',
-      };
-      setMsgList(prev => [...prev, receivedMessage]);
     });
   };
 
-  // 当当前会话改变时，重新注册监听器
+  // 当当前会话改变时，重新注册监听器并加载历史消息
   useEffect(() => {
     if (currentConversation?.id) {
       registerMessageListener(currentConversation.id.toString());
+      // 加载历史消息
+      const fetchMessages = async () => {
+        try {
+          const response = await getConversationDetail(currentConversation.id.toString());
+          if (response?.data?.messages) {
+            // 将API返回的消息转换为前端所需的格式
+            const formattedMessages = response.data.messages.map((msg: any) => ({ 
+              id: msg.id.toString(),
+              msgid: msg.id,
+              content: msg.content,
+              sender: msg.sender_info.name,
+              receiver: '用户',
+              timestamp: new Date(msg.timestamp).getTime() || Date.now(),
+              type: 'text',
+              isSelf: msg.sender_id === 1,
+              status: 'sent',
+              avatar: msg.sender_info?.avatar || '',
+            }));
+            setMsgList(formattedMessages);
+          }
+        } catch (error) {
+          console.error('加载历史消息失败:', error);
+        }
+      };
+      fetchMessages();
+    } else {
+      // 没有选择会话时清空消息列表
+      setMsgList([]);
     }
   }, [currentConversation?.id]);
 
@@ -152,4 +175,4 @@ export const useMessage = () => {
     handleInputChange,
     registerMessageListener,
   };
-}; 
+};

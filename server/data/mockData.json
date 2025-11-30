@@ -1,0 +1,111 @@
+{
+  "conversations": [
+    {
+      "staff_workcode": "SW001",
+      "user_id": 1001,
+      "id": 1,
+      "wx_userid": "wx123456",
+      "wx_ext_userid": "wx_ext_123456",
+      "wx_user_name": "张三",
+      "chat_name": "张三的聊天",
+      "wx_ext_name": "张三",
+      "is_read": "1",
+      "status": "1",
+      "avatar": "https://example.com/avatar1.jpg",
+      "last_msg": "你好，我想咨询一下产品信息",
+      "last_time": "2025-11-30 03:43:18"
+    },
+    {
+      "staff_workcode": "SW002",
+      "user_id": 1002,
+      "id": 2,
+      "wx_userid": "wx789012",
+      "wx_ext_userid": "wx_ext_789012",
+      "wx_user_name": "李四",
+      "chat_name": "李四的聊天",
+      "wx_ext_name": "李四",
+      "is_read": "0",
+      "status": "1",
+      "avatar": "https://example.com/avatar2.jpg",
+      "last_msg": "我想咨询一下产品信息",
+      "last_time": "2023-11-01 10:30:00"
+    }
+  ],
+  "messages": [
+    {
+      "id": 1,
+      "conv_id": 1,
+      "sender_id": 1,
+      "sender_info": {
+        "name": "客服",
+        "avatar": "https://example.com/avatar_service.jpg"
+      },
+      "content": "你好，有什么可以帮助你的吗？",
+      "timestamp": "2023-11-01 10:00:00",
+      "type": "TEXT",
+      "status": "sent"
+    },
+    {
+      "id": 2,
+      "conv_id": 1,
+      "sender_id": 2,
+      "sender_info": {
+        "name": "张三",
+        "avatar": "https://example.com/avatar1.jpg"
+      },
+      "content": "我想咨询一下产品信息",
+      "timestamp": "2023-11-01 10:05:00",
+      "type": "TEXT",
+      "status": "sent"
+    },
+    {
+      "id": 3,
+      "conv_id": 2,
+      "sender_id": 3,
+      "sender_info": {
+        "name": "李四",
+        "avatar": "https://example.com/avatar2.jpg"
+      },
+      "content": "我想咨询一下产品信息",
+      "timestamp": "2023-11-01 10:30:00",
+      "type": "TEXT",
+      "status": "sent"
+    },
+    {
+      "id": 4,
+      "conv_id": 1,
+      "sender_id": 2,
+      "sender_info": {
+        "name": "张三",
+        "avatar": "https://example.com/avatar1.jpg"
+      },
+      "content": "你好，我想咨询一下产品信息",
+      "timestamp": "2025-11-30 03:43:18",
+      "type": "TEXT",
+      "status": "sent"
+    }
+  ],
+  "users": [
+    {
+      "id": 1,
+      "name": "客服",
+      "avatar": "https://example.com/avatar_service.jpg",
+      "workcode": "SW000",
+      "role": "service"
+    },
+    {
+      "id": 2,
+      "name": "张三",
+      "avatar": "https://example.com/avatar1.jpg",
+      "workcode": "SW001",
+      "role": "user"
+    },
+    {
+      "id": 3,
+      "name": "李四",
+      "avatar": "https://example.com/avatar2.jpg",
+      "workcode": "SW002",
+      "role": "user"
+    }
+  ]
+}

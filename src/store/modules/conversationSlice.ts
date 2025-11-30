@@ -72,11 +72,12 @@ const conversationSlice = createSlice({
                 const actionHandlers: Record<string, () => void> = {
                     'fetchConversationList': () => {
                         console.log('==处理获取列表==', action.payload);
-                        state.data = action.payload;
-                        if (action.payload.list && action.payload.list.length > 0) {
-                            const firstConversation = action.payload.list[0];
-                            state.currentConversation = firstConversation;
-                        }
+                        // 将 API 返回的 totalPage 和 pageSize 映射为切片需要的 total_page 和 page_size
+                        state.data = {
+                            ...action.payload,
+                            total_page: action.payload.totalPage,
+                            page_size: action.payload.pageSize
+                        };
                     },
                     'fetchSetCurrentConversation': () => {
                         // 这个 action 不需要特殊处理，只更新状态

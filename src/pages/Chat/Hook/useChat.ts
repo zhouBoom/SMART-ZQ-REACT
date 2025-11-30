@@ -35,4 +35,4 @@ export const useChat = () => {
     customerLoading: customerInfo.loading,
     updateCustomerRemark: customerInfo.updateCustomerRemark,
   };
-}; 
+};

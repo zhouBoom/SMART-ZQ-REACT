@@ -104,40 +104,7 @@ export class WsChannel {
       this._restReconnectCount = this._maxReconnectCount;
     }
     ioInstance.onmessage = (event: MessageEvent) => {
-      let result = JSON.parse(event.data)
-      if (!result.action) {
-        console.error('接收到的消息格式不正确', result)
-        return
-      }
-      if(result.action != 'pong'){
-        this.sendMessage(ACTION_TYPE.ACK_MSG, {trace_id: result.trace_id, local_id: result.data?.local_id, server_id: result.data?.server_id, msgid: (result.data?.msgid || result.data?.msg_id)})
-      }
-      switch (result.action) {
-        case ACTION_TYPE.LOGIN:
-            this._checkAuthSuccess = true
-            this._reconnectDelayTime = 0
-            // 开始发ping并且等待pong
-            this.startPing();
-            this.startWaitingPong();
-            this.tryOnReady();
-            break
-        case ACTION_TYPE.PONG:
-            this.endWaitingPong();
-            this.startWaitingPong();
-            break
-        case ACTION_TYPE.RECEIVE_MSG:
-            this.onMessage(result)
-            break
-        case ACTION_TYPE.UPDATE_MSG:
-            this.onUpdateMsg(result)
-            break
-      }
-      if(result.action == 'pong'){
-        return
-      }
-      if (this._isFlushMsg) {
-        this.stopCacheAndFlush()
-      }
+      this.handleMessage(event);
     }
     ioInstance.onclose = () => {
       console.log('websocket 连接关闭');
@@ -157,183 +124,75 @@ export class WsChannel {
     }
   }
   /**
-   * 收到消息更新回执
-   * @param result 
+   * 处理收到的消息
    */
-  private onUpdateMsg(result: any) {
-    console.log('==onUpdateMsg==', result)
-    // push到update的执行队列里
-    messageQueue.update_msg_status?.push({
-      is_update: true,
-      ...result.data
-    })
-  }
-  /**
-   * 收到消息
-   */
-  private onMessage(result: any) {
-    // 屏蔽ping和pong消息
-    console.log('==data.action==', result.action)
-    if(result.action == ACTION_TYPE.PING || result.action == ACTION_TYPE.PONG) {
-      return
-    }
-    console.log('websocket 收到消息', result);
-    let tempArr = result.data.messages
-    for (let i = 0; i < tempArr.length; i++) {
-        let msgBaseInfo = {
-            workcode:  result.data.workcode,
-            wx_userid: result.data.wx_userid,
-            wx_corp_id: result.data.wx_corp_id,
-            conv_id: result.data.conv_id,
-            conv_type: result.data.conv_type,
-            sender: tempArr[i].sender,
-            receiver: tempArr[i].receiver,
-            status: tempArr[i].status,
-            msgid: tempArr[i].msgid,
-            send_time: tempArr[i].send_time,
-            server_id: tempArr[i].server_id,
-            local_id: tempArr[i].local_id,
-            send_type: tempArr[i].send_type,
-            is_hide_revoke: tempArr[i].send_type == 1,
-            sender_info: {
-              name: tempArr[i].sender_info.name,
-              avatar: tempArr[i].sender_info.avatar
-            },
-            receiver_info: {
-              name: tempArr[i].receiver_info.name,
-              avatar: tempArr[i].receiver_info.avatar
-            }
-        }
-        // 初始化消息队列
-        if(!messageQueue.recv_msg![result.data.conv_id]){
-            messageQueue.recv_msg![result.data.conv_id] = []
-        }
-        // 处理引用消息
-        const contentType = tempArr[i].content.type.toLowerCase() == 'img' ? 'image' : tempArr[i].content.type.toLowerCase()
-        const quoteMsg = {
-                quote_msg_type: tempArr[i].content[contentType].quote_msg_type,
-                quote_msg_content: tempArr[i].content[contentType].quote_msg_content,
-                quote_msg_send_time: tempArr[i].content[contentType].quote_msg_send_time,
-                quote_msg_sender: tempArr[i].content[contentType].quote_msg_sender,
-                quote_msg_sender_name: tempArr[i].content[contentType].quote_msg_sender_name,
-                quote_msg_file_path: tempArr[i].content[contentType].quote_msg_file_path,
-                quote_msg_file_name: tempArr[i].content[contentType].quote_msg_file_name,
-                revoke: tempArr[i].content[contentType].revoke
-        }
-        // 将消息添加到消息队列
-        messageQueue.recv_msg![result.data.conv_id].push({
-            ...msgBaseInfo,
-            content:{
-              type: tempArr[i].content.type,
-              text: {
-                content: tempArr[i].content.text?.content,
-                ...quoteMsg
-              },
-              image: {
-                url: tempArr[i].content.image?.url,
-                md5: tempArr[i].content.image?.md5,
-                name: tempArr[i].content.image?.name,
-                ...quoteMsg
-              },
-              video: {
-                url: tempArr[i].content.video?.url,
-                md5: tempArr[i].content.video?.md5,
-                name: tempArr[i].content.video?.name,
-                thumb_url: tempArr[i].content.video?.thumb_url,
-                ...quoteMsg
-              },
-              voice: {
-                url: tempArr[i].content.voice?.url,
-                md5: tempArr[i].content.voice?.md5,
-                name: tempArr[i].content.voice?.name,
-                duration: tempArr[i].content.voice?.duration,
-                text: tempArr[i].content.voice?.text,
-                media_id: tempArr[i].content.voice?.media_id,
-                ...quoteMsg
-              },
-              file: {
-                url: tempArr[i].content.file?.url,
-                md5: tempArr[i].content.file?.md5,
-                name: tempArr[i].content.file?.name,
-                ...quoteMsg
-              },
-              video_call: {
-                duration: tempArr[i].content.video_call?.duration,
-                ...quoteMsg
-              },
-              voice_call: {
-                duration: tempArr[i].content.voice_call?.duration,
-                ...quoteMsg
-              },
-              link: {
-                title: tempArr[i].content.link?.title,
-                desc: tempArr[i].content.link?.desc,
-                url: tempArr[i].content.link?.url,
-                ...quoteMsg
-              },
-              card: {
-                avatar: tempArr[i].content.card?.avatar,
-                nickname: tempArr[i].content.card?.nickname,
-                ...quoteMsg
-              },
-              emotion: {
-                url: tempArr[i].content.emotion?.url,
-                ...quoteMsg
-              },
-              we_app: {...tempArr[i].content.we_app, ...quoteMsg},
-              sph_video: {...tempArr[i].content.sph_video, ...quoteMsg},
-              sph_live: {...tempArr[i].content.sph_live, ...quoteMsg},
-              sph_card: {...tempArr[i].content.sph_card, ...quoteMsg}
-            }
-          })
-          console.log('==messageQueue.recv_msg==', messageQueue.recv_msg)
-    }
-  }
-  /**
-   * 收到消息的回调函数
-   */
-  private callReceiveMsgListener(){
-    console.log('==callReceiveMsgListener==')
-    let tempReceiveMsgObj = messageQueue.recv_msg || {}
-    for(let key in tempReceiveMsgObj){
-      let msgList = tempReceiveMsgObj[key]
-      console.log('==msgList==', msgList)
-      let msgListenerList = listeners.recv_msg && listeners.recv_msg[key]
-      console.log('==msgListenerList==', msgListenerList)
-      if(Array.isArray(msgList) && Array.isArray(msgListenerList)){
-        for(let i = 0; i < msgList.length; i++){
-          msgListenerList.forEach(listener=>{
-            listener.callback(msgList[i])
-          })
-          // 会话条目上的监听事件提取到父组件后，需要一个全局的监听事件
-          listeners.recv_msg && listeners.recv_msg.all_new_msg_listener?.forEach(listener=>{
-            listener.callback(msgList[i])
-          })
-          msgList.splice(i, 1)
-          i--
-        }
+  private handleMessage(event: MessageEvent) {
+    try {
+      const message = JSON.parse(event.data);
+      console.log('收到WebSocket消息:', message);
+
+      switch (message.action) {
+        case 'login':
+          // 登录成功
+          this._checkAuthSuccess = true;
+          this._reconnectDelayTime = 0;
+          // 开始发ping并且等待pong
+          this.startPing();
+          this.startWaitingPong();
+          this._onReady && this._onReady(message.data);
+          break;
+        case 'update_msg':
+          // 消息发送成功回执
+          this.handleUpdateMsg(message.data);
+          break;
+        case 'recv_msg':
+          // 收到新消息
+          this.handleRecvMsg(message.data);
+          break;
+        case 'pong':
+          // 心跳回复
+          this.endWaitingPong();
+          this.startWaitingPong();
+          break;
+        default:
+          console.log('未知消息类型:', message.action);
       }
+
+      if (message.action !== 'pong' && this._isFlushMsg) {
+        this.stopCacheAndFlush();
+      }
+    } catch (error) {
+      console.error('解析WebSocket消息失败:', error);
+    }
   }
-    // for(let key in tempUpdateMsgObj){
-    //   let msgList = tempUpdateMsgObj[key]
-    //   console.log('==msgList==', msgList)
-    //   let msgListenerList = listeners.recv_msg && listeners.recv_msg[key]
-    //   console.log('==msgListenerList==', msgListenerList)
-    //   if(Array.isArray(msgList) && Array.isArray(msgListenerList)){
-    //     for(let i = 0; i < msgList.length; i++){
-    //       msgListenerList.forEach(listener=>{
-    //         listener.callback(msgList[i])
-    //       })
-    //       // 会话条目上的监听事件提取到父组件后，需要一个全局的监听事件
-    //       listeners.recv_msg && listeners.recv_msg.all_new_msg_listener?.forEach(listener=>{
-    //         listener.callback(msgList[i])
-    //       })
-    //       msgList.splice(i, 1)
-    //       i--
-    //     }
-    //   }
-    // }
+
+  /**
+   * 处理消息发送成功回执
+   */
+  private handleUpdateMsg(data: any) {
+    const { conv_id, tmp_id, msgid } = data;
+    // 触发消息更新监听器
+    if (listeners.update_msg_status && listeners.update_msg_status[conv_id]) {
+      listeners.update_msg_status[conv_id].forEach((listener: any) => {
+        listener.callback(tmp_id, msgid);
+      });
+    }
   }
+
+  /**
+   * 处理收到的新消息
+   */
+  private handleRecvMsg(data: any) {
+    const { conv_id, messages } = data;
+    console.log('收到新消息:', messages);
+    // 触发新消息监听器
+    if (listeners.recv_msg && listeners.recv_msg[conv_id]) {
+      listeners.recv_msg[conv_id].forEach((listener: any) => {
+        listener.callback({ messages: messages });
+      });
+    }
+  }
+
   /**
    * 发送消息
    */

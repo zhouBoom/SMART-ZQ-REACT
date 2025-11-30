@@ -1,0 +1,110 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "张三",
+      "avatar": "https://cdn.jsdelivr.net/gh/ant-design/ant-design@4.24.11/components/avatar/demo/boy.svg"
+    },
+    {
+      "id": 2,
+      "name": "李四",
+      "avatar": "https://cdn.jsdelivr.net/gh/ant-design/ant-design@4.24.11/components/avatar/demo/girl.svg"
+    },
+    {
+      "id": 3,
+      "name": "王五",
+      "avatar": "https://cdn.jsdelivr.net/gh/ant-design/ant-design@4.24.11/components/avatar/demo/man.svg"
+    },
+    {
+      "id": 4,
+      "name": "赵六",
+      "avatar": "https://cdn.jsdelivr.net/gh/ant-design/ant-design@4.24.11/components/avatar/demo/woman.svg"
+    }
+  ],
+  "conversations": [
+    {
+      "id": 1,
+      "conv_id": "conv_1",
+      "title": "技术讨论群",
+      "avatar": "https://cdn.jsdelivr.net/gh/ant-design/ant-design@4.24.11/components/avatar/demo/group.svg",
+      "create_time": "2023-10-01 10:00:00",
+      "last_msg": "大家好，欢迎加入技术讨论群！",
+      "last_time": "2023-10-01 10:00:00",
+      "is_read": "1"
+    },
+    {
+      "id": 2,
+      "conv_id": "conv_2",
+      "title": "项目组会议",
+      "avatar": "https://cdn.jsdelivr.net/gh/ant-design/ant-design@4.24.11/components/avatar/demo/group.svg",
+      "create_time": "2023-10-02 14:30:00",
+      "last_msg": "明天下午3点项目组会议，请大家准时参加。",
+      "last_time": "2023-10-02 14:30:00",
+      "is_read": "0"
+    },
+    {
+      "id": 3,
+      "conv_id": "conv_3",
+      "title": "私聊会话",
+      "avatar": "https://cdn.jsdelivr.net/gh/ant-design/ant-design@4.24.11/components/avatar/demo/boy.svg",
+      "create_time": "2023-10-03 09:15:00",
+      "last_msg": "最近在忙什么？",
+      "last_time": "2023-10-03 09:15:00",
+      "is_read": "1"
+    }
+  ],
+  "messages": [
+    {
+      "id": 1,
+      "conv_id": 1,
+      "sender_id": 1,
+      "sender_info": {
+        "name": "张三",
+        "avatar": "https://cdn.jsdelivr.net/gh/ant-design/ant-design@4.24.11/components/avatar/demo/boy.svg"
+      },
+      "content": "大家好，欢迎加入技术讨论群！",
+      "timestamp": "2023-10-01 10:00:00",
+      "type": "TEXT",
+      "status": "sent"
+    },
+    {
+      "id": 2,
+      "conv_id": 1,
+      "sender_id": 2,
+      "sender_info": {
+        "name": "李四",
+        "avatar": "https://cdn.jsdelivr.net/gh/ant-design/ant-design@4.24.11/components/avatar/demo/girl.svg"
+      },
+      "content": "很高兴加入！",
+      "timestamp": "2023-10-01 10:01:00",
+      "type": "TEXT",
+      "status": "sent"
+    },
+    {
+      "id": 3,
+      "conv_id": 2,
+      "sender_id": 3,
+      "sender_info": {
+        "name": "王五",
+        "avatar": "https://cdn.jsdelivr.net/gh/ant-design/ant-design@4.24.11/components/avatar/demo/man.svg"
+      },
+      "content": "明天下午3点项目组会议，请大家准时参加。",
+      "timestamp": "2023-10-02 14:30:00",
+      "type": "TEXT",
+      "status": "sent"
+    },
+    {
+      "id": 4,
+      "conv_id": 3,
+      "sender_id": 4,
+      "sender_info": {
+        "name": "赵六",
+        "avatar": "https://cdn.jsdelivr.net/gh/ant-design/ant-design@4.24.11/components/avatar/demo/woman.svg"
+      },
+      "content": "最近在忙什么？",
+      "timestamp": "2023-10-03 09:15:00",
+      "type": "TEXT",
+      "status": "sent"
+    }
+  ]
+}

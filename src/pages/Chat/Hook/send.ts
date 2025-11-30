@@ -2,8 +2,8 @@ import { sendMsg } from "@/util/ws/index";
 import store from "@/store";
 import type { Message } from '@/types/message';
 
-const clickToSendMsg = (newMessage: any, onMessageUpdate?: (updater: (prev: Message[]) => Message[]) => void) => {
-    if (newMessage.content.length === 0) return;
+const clickToSendMsg = (newMessage: Message, onMessageUpdate?: (updater: (prev: Message[]) => Message[]) => void) => {
+    if (newMessage.content.text?.content.trim().length === 0) return;
     
     const currentConversation = store.getState().conversation.currentConversation;
     console.log('==currentConversation==', currentConversation)
@@ -20,22 +20,9 @@ const clickToSendMsg = (newMessage: any, onMessageUpdate?: (updater: (prev: Mess
         sender: currentConversation.wx_userid,
         receiver: currentConversation.wx_ext_userid,
         is_local_file: false,
-        content: {
-            type: "TEXT",
-            text: {
-                content: newMessage.content
-            }
-        },
+        content: newMessage.content,
         status: 1,
         tmp_id: newMessage.tmp_id,
-        // quote_msg_type: "TEXT",
-        // quote_msg_content: text,
-        // quote_msg_send_time: Date.now(),
-        // quote_msg_sender: currentConversation.wx_userid,
-        // quote_msg_sender_name: currentConversation.name,
-        // quote_msg_file_path: "",
-        // quote_msg_file_name: "",
-        // revoke: false
     };
     console.log('==sendParams==', sendParams)
     sendMsg(sendParams, (tmp_id: string, msgid: string) => {
@@ -45,7 +32,7 @@ const clickToSendMsg = (newMessage: any, onMessageUpdate?: (updater: (prev: Mess
             onMessageUpdate(prev => prev.map(msg => {
                 console.log('==msg==', msg)
                 if (msg.tmp_id === tmp_id) {
-                    return { ...msg, status: 'sent' as const };
+                    return { ...msg, msgid: parseInt(msgid), status: 'sent' as const };
                 }
                 return msg;
             }));

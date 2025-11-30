@@ -53,16 +53,21 @@ const MessageBubble: React.FC<MessageBubbleProps> = ({
       {!message.isSelf && (
         <Avatar 
           size="small" 
-        //   src={message.avatar}
+          src={message.sender_info?.avatar || message.avatar}
           className="message-avatar"
         >
-          {message.sender?.charAt(0)}
+          {message.sender_info?.name?.charAt(0) || message.sender?.charAt(0)}
         </Avatar>
       )}
       
       <div className="message-content">
         <div className={`message-bubble ${message.isSelf ? 'self' : 'other'}`}>
-          <div className="message-text" dangerouslySetInnerHTML={{ __html: message.content }}></div>
+          <div className="message-text">
+            {typeof message.content === 'object' ? 
+              (message.content.text ? message.content.text.content : JSON.stringify(message.content)) : 
+              message.content
+            }
+          </div>
           
           {showTime && (
             <div className="message-time">
@@ -84,10 +89,10 @@ const MessageBubble: React.FC<MessageBubbleProps> = ({
       {message.isSelf && (
         <Avatar 
           size="small" 
-        //   src={message.avatar}
+          src={message.receiver_info?.avatar || message.avatar}
           className="message-avatar"
         >
-          {message.sender?.charAt(0)}
+          {message.receiver_info?.name?.charAt(0) || message.receiver?.charAt(0)}
         </Avatar>
       )}
     </div>

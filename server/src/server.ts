@@ -58,7 +58,8 @@ app.get('/zhuque/api/common/login/info', async (req, res) => {
         name: 'Mock User',
         avatar: 'https://picsum.photos/200',
         staff_workcode: 'SW001'
-      }
+      },
+      corp_list: [{ wx_corp_id: 'mock_corp_id_123' }]
     }
   });
 });
@@ -95,7 +96,10 @@ app.post('/zhuque/api/conversation/list', async (req, res) => {
     code: 200,
     message: 'success',
     data: {
-      list: paginatedConversations,
+      list: paginatedConversations.map((c: any) => ({
+        ...c,
+        is_read: c.is_read === 'true' ? true : false
+      })),
       page,
       pageSize: page_size,
       total_page: Math.ceil(conversations.length / page_size),
@@ -133,14 +137,42 @@ app.post('/zhuque/api/conversation/current/set', async (req, res) => {
 app.get('/zhuque/api/conversation/detail/:conv_id', async (req, res) => {
   const { conv_id } = req.params;
   const mockData = await readMockData();
+  const conversation = mockData.conversations.find((c: any) => c.id === parseInt(conv_id));
   const messages = mockData.messages.filter((m: any) => m.conv_id === parseInt(conv_id));
+
+  // Transform messages to match front-end expected format
+const transformedMessages = messages.map((m: any) => ({
+  id: m.id,
+  msgid: m.msgid || Date.now().toString(),
+  tmp_id: m.id,
+  sender_id: m.sender_id,
+  receiver_id: m.receiver_id,
+  content: {
+    text: {
+      content: m.content
+    }
+  },
+  created_at: m.created_at,
+  type: m.type,
+  is_read: m.is_read,
+  sender_info: {
+    name: conversation ? conversation.wx_user_name : '未知用户',
+    avatar: conversation ? conversation.avatar : 'https://picsum.photos/200'
+  },
+  receiver_info: {
+    name: '我',
+    avatar: 'https://picsum.photos/200'
+  },
+  status: 'sent',
+  timestamp: m.timestamp || new Date(m.created_at).getTime()
+}));
 
   res.status(200).json({
     code: 200,
     message: 'success',
     data: {
-      messages,
-      conversation: mockData.conversations.find((c: any) => c.id === parseInt(conv_id))
+      messages: transformedMessages,
+      conversation
     }
   });
 });
@@ -158,7 +190,9 @@ app.post('/zhuque/api/conversation/message/send', async (req, res) => {
     content,
     created_at: new Date().toISOString().slice(0, 19).replace('T', ' '),
     type,
-    is_read: false
+    is_read: false,
+    msgid: Date.now().toString(),
+    timestamp: Date.now()
   };
 
   // Add to messages
@@ -275,7 +309,9 @@ wss.on('connection', (ws, req) => {
                   local_id: tmp_id,
                   send_type: 0,
                   content: {
-                    text: content
+                    text: {
+                      content: content
+                    }
                   },
                   sender_info: {
                     name: 'Mock User',

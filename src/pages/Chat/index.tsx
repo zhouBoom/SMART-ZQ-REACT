@@ -5,6 +5,7 @@ import HeaderBar from "../../components/HeaderBar";
 import ConversationList from "../../components/ConversationList";
 import ChatWindow from "../../components/ChatWindow";
 import { useChat } from "./Hook/useChat";
+import './ChatPage.less'; // 导入样式文件
 
 const { Sider, Content } = Layout;
 const { TabPane } = Tabs;
@@ -22,16 +23,16 @@ const ChatPage: React.FC = () => {
     handleInputChange,
   } = useChat();
   return (
-    <Layout style={{ height: "100vh" }}>
+    <Layout style={{ height: "100vh" }} className="chat-page">
       <HeaderBar />
     {/* 主内容区 */}
-    <Layout>
+    <Layout style={{ flex: 1 }}>
       <Sider width={300} style={{ background: "#fff", borderRight: "1px solid #eee" }}>
         {/* 会话列表区 */}
         {/* <div style={{ padding: 12 }}>
           <Input.Search placeholder="输入用户名备注" style={{ marginBottom: 16 }} />
           <List
-            header={<div>我的待处理会话：1个</div>}
+            header={<div className="input-area">我的待处理会话：1个</div>}
             bordered
             dataSource={["雷默_世纪"]}
             renderItem={item => (
@@ -44,9 +45,9 @@ const ChatPage: React.FC = () => {
         </div> */}
         <ConversationList />
       </Sider>
-      <Content style={{ padding: 24, background: "#fff" }}>
-        <div style={{ display: "flex", height: "100%" }}>
-          <div style={{ flex: 2, marginRight: 24, display: "flex", flexDirection: "column" }}>
+      <Content style={{ padding: 24, background: "#fff" }} className="chat-content">
+        <div className="chat-container">
+          <div className="chat-main">
             {/* <div style={{ marginBottom: 16 }}>
               <Button 
                 danger 
@@ -79,7 +80,7 @@ const ChatPage: React.FC = () => {
             </div>
           </div>
           {/* 右侧 tab 区域 */}
-          <div style={{ flex: 1 }}>
+          <div className="chat-side">
             {/* <Tabs defaultActiveKey="1">
               <TabPane tab="客户详情" key="1">
                 <Card title="客户基本信息" size="small" loading={customerLoading}>

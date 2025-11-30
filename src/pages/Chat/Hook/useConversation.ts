@@ -34,8 +34,14 @@ export const useConversation = () => {
     console.log('获取会话列表后 - data:', data);
     console.log('获取会话列表后 - currentConversation:', currentConversation);
     
-    // 然后设置当前会话
-    await dispatch(fetchSetCurrentConversation(Number(convId.current)) as any);
+    // 如果有会话列表，自动设置第一个会话为当前会话
+    if (data?.list?.length > 0 && !currentConversation) {
+      const firstConversation = data.list[0];
+      console.log('自动设置第一个会话为当前会话:', firstConversation);
+      setCurrentConversation(firstConversation);
+      // 同时调用setCurrentConversation API
+      await dispatch(fetchSetCurrentConversation(Number(firstConversation.id)) as any);
+    }
   };
 
   // 初始化

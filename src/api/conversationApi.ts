@@ -30,7 +30,7 @@ interface ConversationListData {
 }
 export const getConversationList = async (page: number, page_size: number): Promise<HttpSuccessData<ConversationListData>> => {
     // 真实请求
-    return await request.post(utils.getUdcapi() + '/zhuque/api/conversation/list', { page, page_size }, {
+    return await request.post('/zhuque/api/conversation/list', { page, page_size }, {
         headers: {
             "Content-Type": "application/json"
         }
@@ -39,7 +39,17 @@ export const getConversationList = async (page: number, page_size: number): Prom
 
 export const setCurrentConversation = async (conv_id: number): Promise<HttpSuccessData<{}>> => {
     // 真实请求
-    return await request.post(utils.getUdcapi() + '/zhuque/api/conversation/current/set', { conv_id }, {
+    return await request.post('/zhuque/api/conversation/current/set', { conv_id }, {
+        headers: {
+            "Content-Type": "application/json"
+        }
+    });
+};
+
+// 获取会话详情和历史消息 API
+export const getConversationDetail = async (conv_id: number): Promise<HttpSuccessData<any>> => {
+    // 真实请求
+    return await request.get(`/zhuque/api/conversation/detail/${conv_id}`, {}, {
         headers: {
             "Content-Type": "application/json"
         }

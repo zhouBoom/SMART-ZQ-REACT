@@ -22,7 +22,16 @@ const persistedReducer = persistReducer(persistConfig, rootReducer);
 
 
 const store = configureStore({
-    reducer: persistedReducer
+    reducer: persistedReducer,
+    middleware: (getDefaultMiddleware) =>
+        getDefaultMiddleware({
+            serializableCheck: {
+                // 忽略redux-persist的非序列化动作
+                ignoredActions: ['persist/PERSIST', 'persist/REHYDRATE'],
+                // 忽略redux-persist的非序列化状态
+                ignoredPaths: ['_persist'],
+            },
+        }),
 })
 
 export type RootState = ReturnType<typeof store.getState>;

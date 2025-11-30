@@ -12,7 +12,7 @@ export const setGlobalStore = (store: any) => {
 
 // 创建axios实例
 const service = axios.create({
-    baseURL: import.meta.env.DEV ? '/qingniao' : 'https://test-udc.100tal.com',
+    baseURL: import.meta.env.DEV ? '' : 'https://test-udc.100tal.com',
     headers: {
         'Content-Type': 'application/x-www-form-urlencoded;charset=utf-8',
     },
@@ -86,8 +86,8 @@ service.interceptors.response.use((response: any) => {
     const status = response.status
     
     if (
-        Number(response.data.code) === 30911003 ||
-        Number(response.data.status) === 400
+        Number(response.data?.code) === 30911003 ||
+        Number(response.data?.status) === 400
     ) {
         let url = response.data.data.login_url
         window.location.href = url
@@ -105,7 +105,7 @@ service.interceptors.response.use((response: any) => {
         return Promise.reject(response.data)
     } else {
         // 接口响应码正常
-        if(response.data.code == 13001){
+        if(response.data?.code == 13001){
             message.error("登录失败")
 
             setTimeout(()=>{
@@ -113,7 +113,7 @@ service.interceptors.response.use((response: any) => {
             },2000)
         }
         
-        if (Number(response.data.code) === 0) {
+        if (Number(response.data?.code) === 0) {
             return response
         } else {
             // 机器人详情，不提示错误
